@@ -4,6 +4,12 @@
 
 ContextBridge is a small, local-first CLI for creating portable Git project handoffs. Capture the current revision, changed tracked paths, your goal, progress and next steps, then optionally include selected source files. Export a human-readable handoff for Codex, Claude Code, Gemini CLI, or any assistant that accepts text.
 
+## Interactive playground
+
+Try the interactive handoff workspace: edit project context, import a bundle, add selected files and export JSON or Markdown for your preferred assistant. The browser cannot automatically read Git metadata.
+
+[Open the browser playground](https://connnecteddots789.github.io/ContextBridge/). To run it locally, serve the `docs/` directory with `python -m http.server 8000 --directory docs` and open `http://localhost:8000/`. Files are processed in the browser; review anything you export.
+
 ## Quick start
 
 Requires Python 3.10+ and Git. No API keys or runtime dependencies.

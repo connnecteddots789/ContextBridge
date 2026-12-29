@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {validate,render,safePath}=require('../docs/app.js');
+const sample={schema:'contextbridge/v1',project:'Example',goal:'Improve tests',done:[],next:['Add tests'],git:{branch:'main',commit:'',changed:[]},tree:['app.py'],files:[{path:'app.py',content:'print(1)'}]};
+const b=validate(sample);
+assert.equal(b.content_bytes,8);
+assert(render(b,'codex').includes('AGENTS.md'));
+assert(render(b,'claude').includes('CLAUDE.md'));
+assert(!safePath('../notes'));assert(!safePath('.env'));
+assert.throws(()=>validate({...sample,files:[{path:'.env',content:'fixture'}]}));
+assert.throws(()=>validate({...sample,files:[{path:'big.txt',content:'a'.repeat(24001)}]}));
+assert.throws(()=>validate({...sample,goal:'password='+'synthetic-value'}));
+console.log('ContextBridge browser rules passed');
