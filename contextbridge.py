@@ -154,7 +154,10 @@ def load_bundle(path: Path) -> dict:
         raise BridgeError("Imported tree contains a blocked path or possible credential.")
     for n in [data["project"], data["goal"], g["branch"], g["commit"], *data["done"], *data["next"]]:
         clean_note(n)
-    if sum(len(f["content"].encode()) for f in files) > MAX_CONTENT_BYTES:
+    sizes = [len(f["content"].encode("utf-8")) for f in files]
+    if any(size > MAX_FILE_BYTES for size in sizes):
+        raise BridgeError(f"Imported file exceeds the {MAX_FILE_BYTES} byte limit.")
+    if sum(sizes) > MAX_CONTENT_BYTES:
         raise BridgeError("Imported content exceeds the byte budget.")
     return data
 
