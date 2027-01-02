@@ -111,6 +111,19 @@ class BridgeTests(unittest.TestCase):
         with self.assertRaises(cb.BridgeError):
             cb.load_bundle(path)
 
+    def test_import_file_byte_limit(self):
+        path = self.root / "bundle.json"
+        bundle = self.capture()
+        content = "é" * (cb.MAX_FILE_BYTES // 2)
+        bundle["files"] = [{"path": "notes.txt", "content": content}]
+        path.write_text(json.dumps(bundle))
+        self.assertEqual(cb.load_bundle(path)["files"], bundle["files"])
+
+        bundle["files"][0]["content"] += "x"
+        path.write_text(json.dumps(bundle))
+        with self.assertRaises(cb.BridgeError):
+            cb.load_bundle(path)
+
     def test_invalid_schema(self):
         path = self.root / "bundle.json"
         path.write_text('{"schema":"unknown"}')
